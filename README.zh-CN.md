@@ -353,6 +353,32 @@ pnpm dev
 
 打开 [http://localhost:3000](http://localhost:3000)。
 
+## CLI 模式（无需 Docker / 无需启动 Web 服务）
+
+把原始简历一键导出为全部模板的 PDF / Word：
+
+```bash
+pnpm install
+# 导出全部 50 套模板（需本机已安装 Chrome / Chromium 才能出 PDF）
+pnpm jadeai export ./简历.docx -o ./out --format pdf,docx
+
+# 只出 Word（不需要浏览器）
+pnpm jadeai export ./简历.txt -o ./out --format docx
+
+# 指定模板
+pnpm jadeai export ./简历.pdf -t classic,modern,ats --format pdf
+
+# 查看模板列表
+pnpm jadeai templates
+
+# 仅解析为 JSON
+pnpm jadeai parse ./简历.docx -o ./parsed.json
+```
+
+支持输入：`.txt` `.md` `.docx` `.doc` `.pdf` `.html` `.json`（JadeAI 导出或结构化 JSON）。
+
+默认用启发式解析中文简历结构；复杂排版可加 `--ai`（需环境变量 `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL`）。
+
 ## 环境变量
 
 | 变量 | 必填 | 默认值 | 说明 |
@@ -371,6 +397,8 @@ pnpm dev
 | 命令 | 说明 |
 |------|------|
 | `pnpm dev` | 启动开发服务器（Turbopack） |
+| `pnpm jadeai export <file>` | CLI：解析简历并导出全部模板（无需 Docker） |
+| `pnpm jadeai templates` | CLI：列出全部模板 id |
 | `pnpm build` | 生产构建 |
 | `pnpm start` | 启动生产服务器 |
 | `pnpm lint` | 运行 ESLint 检查 |

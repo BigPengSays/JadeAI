@@ -360,6 +360,22 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## CLI mode (no Docker / no web server)
+
+Export a raw resume to every template as PDF/DOCX:
+
+```bash
+pnpm install
+pnpm jadeai export ./resume.docx -o ./out --format pdf,docx
+pnpm jadeai export ./resume.txt -o ./out --format docx          # no Chrome needed
+pnpm jadeai export ./resume.pdf -t classic,modern,ats --format pdf
+pnpm jadeai templates
+pnpm jadeai parse ./resume.docx -o ./parsed.json
+```
+
+Supported inputs: `.txt` `.md` `.docx` `.doc` `.pdf` `.html` `.json`.  
+PDF export requires a local Chrome/Chromium (`CHROME_PATH` optional). Use `--ai` for LLM parsing when heuristic parse is weak.
+
 ## Environment Variables
 
 | Variable | Required | Default | Description |
@@ -378,6 +394,8 @@ Open [http://localhost:3000](http://localhost:3000).
 | Command | Description |
 |---------|-------------|
 | `pnpm dev` | Start dev server with Turbopack |
+| `pnpm jadeai export <file>` | CLI: parse resume and export all templates (no Docker) |
+| `pnpm jadeai templates` | CLI: list template ids |
 | `pnpm build` | Production build |
 | `pnpm start` | Start production server |
 | `pnpm lint` | Run ESLint |
